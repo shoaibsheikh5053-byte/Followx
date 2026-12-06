@@ -1,0 +1,6 @@
+{
+  "name": "FollowX",
+  "description": "Creator growth, legitimate task rewards, and analytics companion app with Firebase backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

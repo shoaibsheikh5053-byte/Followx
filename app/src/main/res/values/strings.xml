@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">FollowX</string>
+    <string name="auth_hero_badge">CREATOR GROWTH &amp; REWARDS</string>
+    <string name="auth_title">Grow Authentically.\nEarn Real Rewards.</string>
+    <string name="auth_subtitle">Complete daily creator challenges, earn Coins &amp; Diamonds, and redeem verified in-app perks with official Meta-compliant tools.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_rewards">Rewards</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_admin">Admin</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_referrals">Referrals</string>
+    <string name="meta_compliance_notice">Official Meta API OAuth only. FollowX never asks for Instagram passwords, never generates fake followers, and never automates likes or comments.</string>
+    <string name="error_generic_load">Something went wrong loading your FollowX data.</string>
+</resources>

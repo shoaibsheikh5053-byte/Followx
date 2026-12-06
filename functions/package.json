@@ -1,0 +1,23 @@
+{
+  "name": "followx-functions",
+  "version": "1.0.0",
+  "description": "FollowX server-side reward calculation, anti-fraud, admin moderation, and Meta OAuth exchange Cloud Functions",
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "build": "tsc",
+    "serve": "npm run build && firebase emulators:start --only functions,firestore",
+    "deploy": "firebase deploy --only functions"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "private": true
+}

@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "FollowX user account, balances summary, streak, referral identity, Instagram link status, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "avatarPreset": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"] },
+        "coinBalance": { "type": "integer" },
+        "diamondBalance": { "type": "integer" },
+        "totalPointsEarned": { "type": "integer" },
+        "totalDiamondsEarned": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "referralCount": { "type": "integer" },
+        "instagramHandle": { "type": "string" },
+        "instagramConnected": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "dailyReminderEnabled": { "type": "boolean" },
+        "rewardAlertsEnabled": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "flaggedSuspicious": { "type": "boolean" },
+        "adRewardsToday": { "type": "integer" },
+        "lastCheckInAt": { "type": "string", "format": "date-time" },
+        "lastAdRewardAt": { "type": "string", "format": "date-time" },
+        "lastTxId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "email", "emailVerified", "avatarPreset", "role", "coinBalance", "totalPointsEarned", "streakDays", "referralCode", "referralCount", "instagramConnected", "notificationsEnabled", "dailyReminderEnabled", "rewardAlertsEnabled", "suspended", "flaggedSuspicious", "adRewardsToday", "createdAt", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Dedicated coin & diamond wallet tracking daily limits, lifetime totals, and cooldown state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "coinBalance": { "type": "integer" },
+        "diamondBalance": { "type": "integer" },
+        "totalCoinsEarned": { "type": "integer" },
+        "totalDiamondsEarned": { "type": "integer" },
+        "totalCoinsSpent": { "type": "integer" },
+        "totalDiamondsSpent": { "type": "integer" },
+        "dailyCoinsEarned": { "type": "integer" },
+        "dailyDiamondsEarned": { "type": "integer" },
+        "lastEarnedDayKey": { "type": "string" },
+        "lastCheckInAt": { "type": "string", "format": "date-time" },
+        "lastAdRewardAt": { "type": "string", "format": "date-time" },
+        "adRewardsToday": { "type": "integer" },
+        "lastTxId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "coinBalance", "diamondBalance", "totalCoinsEarned", "totalDiamondsEarned", "totalCoinsSpent", "totalDiamondsSpent", "dailyCoinsEarned", "dailyDiamondsEarned", "lastEarnedDayKey", "adRewardsToday", "createdAt", "updatedAt"]
+    },
+    "CoinTransaction": {
+      "title": "CoinTransaction",
+      "description": "Immutable coin and diamond ledger entry with status lifecycle.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "currencyType": { "type": "string", "enum": ["COIN", "DIAMOND"] },
+        "type": { "type": "string", "enum": ["DAILY_CHECKIN", "TASK_REWARD", "AD_REWARD", "REFERRAL_BONUS", "PROMO_BONUS", "DIAMOND_BONUS", "REWARD_REDEMPTION", "ADMIN_ADJUSTMENT"] },
+        "amount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "COMPLETED"] },
+        "title": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "completionKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "currencyType", "type", "amount", "status", "title", "createdAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Legitimate creator task with coin/diamond rewards, expiry date, completion limit, and verification mode.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "instructions": { "type": "string" },
+        "category": { "type": "string", "enum": ["DAILY_CHALLENGE", "CONTENT_PLANNING", "PROFILE_OPTIMIZATION", "EDUCATION"] },
+        "rewardCoins": { "type": "integer" },
+        "rewardDiamonds": { "type": "integer" },
+        "estimatedMinutes": { "type": "integer" },
+        "verificationPrompt": { "type": "string" },
+        "repeatableDaily": { "type": "boolean" },
+        "requiresManualReview": { "type": "boolean" },
+        "maxCompletionsPerUser": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "rewardCoins", "estimatedMinutes", "verificationPrompt", "repeatableDaily", "active", "createdAt", "updatedAt"]
+    },
+    "TaskSubmission": {
+      "title": "TaskSubmission",
+      "description": "Task verification submission supporting review workflow, rejection reason, and resubmission.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "username": { "type": "string" },
+        "taskId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "proofNote": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "rewardDiamonds": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "attemptCount": { "type": "integer" },
+        "rejectionReason": { "type": "string" },
+        "txId": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "taskId", "taskTitle", "dateKey", "proofNote", "rewardCoins", "rewardDiamonds", "status", "attemptCount", "createdAt", "updatedAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Tracked creator referral with anti-fraud verification and coin/diamond payout status.",
+      "type": "object",
+      "properties": {
+        "referrerId": { "type": "string" },
+        "referrerCode": { "type": "string" },
+        "referredUserId": { "type": "string" },
+        "referredEmail": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "rewardDiamonds": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "FLAGGED"] },
+        "fraudFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerId", "referrerCode", "referredUserId", "referredEmail", "rewardCoins", "rewardDiamonds", "status", "fraudFlag", "createdAt", "updatedAt"]
+    },
+    "RewardItem": {
+      "title": "RewardItem",
+      "description": "Permitted in-app benefit redeemable with coins and/or diamonds.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["PROFILE_AUDIT", "ANALYTICS_PRO", "CONTENT_TEMPLATES", "CREATOR_BADGE"] },
+        "currencyType": { "type": "string", "enum": ["COIN", "DIAMOND", "BOTH"] },
+        "costCoins": { "type": "integer" },
+        "costDiamonds": { "type": "integer" },
+        "stockCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "costCoins", "stockCount", "active", "createdAt", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Admin-managed promotional bonus code granting coins and/or diamonds.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "rewardDiamonds": { "type": "integer" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "description", "rewardCoins", "rewardDiamonds", "maxUses", "usedCount", "active", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authoritative admin user RBAC registry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action audit trail.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "EconomyConfig": {
+      "title": "EconomyConfig",
+      "description": "Global coin, diamond, referral, and rate-limit rules configurable by admins.",
+      "type": "object",
+      "properties": {
+        "dailyCheckInBaseCoins": { "type": "integer" },
+        "dailyCheckInMaxCoins": { "type": "integer" },
+        "streakMilestoneDiamonds": { "type": "integer" },
+        "rewardedAdCoins": { "type": "integer" },
+        "rewardedAdDailyLimit": { "type": "integer" },
+        "dailyCoinEarningLimit": { "type": "integer" },
+        "dailyDiamondEarningLimit": { "type": "integer" },
+        "minTransactionCoins": { "type": "integer" },
+        "maxTransactionCoins": { "type": "integer" },
+        "referralCoinReward": { "type": "integer" },
+        "referralDiamondReward": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dailyCheckInBaseCoins", "dailyCheckInMaxCoins", "streakMilestoneDiamonds", "rewardedAdCoins", "rewardedAdDailyLimit", "dailyCoinEarningLimit", "dailyDiamondEarningLimit", "minTransactionCoins", "maxTransactionCoins", "referralCoinReward", "referralDiamondReward", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles and account preferences." },
+    "/wallets/{userId}": { "schema": { "$ref": "#/entities/Wallet" }, "description": "Dedicated coin and diamond wallets." },
+    "/transactions/{txId}": { "schema": { "$ref": "#/entities/CoinTransaction" }, "description": "Immutable multi-currency transaction ledger." },
+    "/tasks/{taskId}": { "schema": { "$ref": "#/entities/TaskItem" }, "description": "Task marketplace managed by admins." },
+    "/taskSubmissions/{submissionId}": { "schema": { "$ref": "#/entities/TaskSubmission" }, "description": "Task verification submissions & review queue." },
+    "/referrals/{referralId}": { "schema": { "$ref": "#/entities/ReferralRecord" }, "description": "Referral relationships, payouts, and fraud checks." },
+    "/rewards/{rewardId}": { "schema": { "$ref": "#/entities/RewardItem" }, "description": "Rewards catalogue." },
+    "/promotions/{promoId}": { "schema": { "$ref": "#/entities/Promotion" }, "description": "Promotional bonus codes." },
+    "/adminUsers/{userId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Authoritative admin directory." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log." },
+    "/economy_config/{configId}": { "schema": { "$ref": "#/entities/EconomyConfig" }, "description": "Global economy configuration." }
+  }
+}
